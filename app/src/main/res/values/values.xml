@@ -1,0 +1,9 @@
+<resources>
+  <string name="app_name">Income &amp; Expense</string>
+  <color name="green">#14532D</color><color name="bg">#FCFCFC</color>
+  <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:colorAccent">#1B7A43</item>
+    <item name="android:statusBarColor">@color/green</item>
+    <item name="android:windowBackground">@color/bg</item>
+  </style>
+</resources>

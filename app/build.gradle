@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+def sp = new Properties()
+file('../signing/signing.properties').withInputStream { sp.load(it) }
+android {
+  namespace 'com.uzzi.aybey'
+  compileSdk 35
+  defaultConfig {
+    applicationId 'com.uzzi.aybey'
+    minSdk 26
+    targetSdk 34
+    versionCode 3
+    versionName '1.2'
+  }
+  signingConfigs { release {
+    storeFile file('../signing/aybey.p12'); storeType 'PKCS12'
+    storePassword sp.storePassword; keyAlias 'aybey'; keyPassword sp.storePassword
+  } }
+  buildTypes { release { minifyEnabled true; shrinkResources true; signingConfig signingConfigs.release
+    proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.pro' } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  lint { checkReleaseBuilds false }
+}
+dependencies { implementation 'androidx.core:core:1.13.1'
+  implementation 'com.google.android.gms:play-services-auth:20.7.0'
+}

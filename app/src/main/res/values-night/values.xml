@@ -1,0 +1,8 @@
+<resources>
+  <color name="bg">#101411</color>
+  <style name="App" parent="android:Theme.Material.NoActionBar">
+    <item name="android:colorAccent">#5BC98A</item>
+    <item name="android:statusBarColor">@color/green</item>
+    <item name="android:windowBackground">@color/bg</item>
+  </style>
+</resources>
